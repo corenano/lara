@@ -19,7 +19,7 @@ public struct LicenseView: View {
                         let splitName = name.split(separator: "_")
                         let license = splitName.first ?? ""
                         let creditor = splitName.last ?? ""
-                        NavigationLink(creditor, destination: LicenseDetailsView(name: String(format: NSLocalizedString("%@ License | %@", comment: ""), license, creditor), licenseText: text))
+                        NavigationLink(creditor, destination: LicenseDetailsView(name: String(format: NSLocalizedString("%@ License | %@", comment: ""), String(license), String(creditor)), licenseText: text))
                     }
                 }
             }
