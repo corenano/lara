@@ -408,7 +408,7 @@ struct GestaltView: View {
                 mgDeviceName = deviceName
             }
         } catch {
-            Alertinator.shared.alert(title: "Failed to load data from MobileGestalt!", body: "Please restart the app and try again.\n\nError: \(error)")
+            Alertinator.shared.alert(title: "Failed to load data from MobileGestalt!", body: String(format: NSLocalizedString("Please restart the app and try again.\n\nError: %@", comment: ""), "\(error)"))
         }
     }
     

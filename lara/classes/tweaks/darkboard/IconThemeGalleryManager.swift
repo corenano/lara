@@ -114,7 +114,7 @@ final class IconThemeGalleryManager: ObservableObject {
         let remoteURL = try await absoluteURL(for: theme.url)
         let (temporaryURL, response) = try await session.download(from: remoteURL)
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-            throw NSError(domain: "IconThemeGallery", code: 2, userInfo: [NSLocalizedDescriptionKey: "Could not download \(theme.name)."])
+            throw NSError(domain: "IconThemeGallery", code: 2, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("Could not download %@.", comment: ""), theme.name)])
         }
 
         let fileExtension = remoteURL.pathExtension.isEmpty ? "zip" : remoteURL.pathExtension
@@ -129,7 +129,7 @@ final class IconThemeGalleryManager: ObservableObject {
     private func absoluteURL(for relativePath: String) async throws -> URL {
         let baseURL = try await fetchServerBaseURL(forceRefresh: false)
         guard let url = URL(string: relativePath, relativeTo: baseURL)?.absoluteURL else {
-            throw NSError(domain: "IconThemeGallery", code: 3, userInfo: [NSLocalizedDescriptionKey: "Invalid gallery URL for \(relativePath)."])
+            throw NSError(domain: "IconThemeGallery", code: 3, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("Invalid gallery URL for %@.", comment: ""), relativePath)])
         }
         return url
     }

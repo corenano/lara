@@ -258,7 +258,7 @@ struct PasscodeView: View {
             guard let url = urls.first else { return }
             importPassthmFile(url: url)
         case .failure(let error):
-            statusMessage = "Error: \(error.localizedDescription)"
+            statusMessage = String(format: NSLocalizedString("Error: %@", comment: ""), error.localizedDescription)
         }
     }
     
@@ -294,12 +294,12 @@ struct PasscodeView: View {
                         selectedKeys[keyId] = imageData
                     }
                     processing = false
-                    statusMessage = "Imported \(extractedKeys.count) key(s)"
+                    statusMessage = String(format: NSLocalizedString("Imported %lld key(s)", comment: ""), extractedKeys.count)
                 }
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: \(error.localizedDescription)"
+                    statusMessage = String(format: NSLocalizedString("Error: %@", comment: ""), error.localizedDescription)
                 }
             }
         }
@@ -470,7 +470,7 @@ struct PasscodeView: View {
 
                     DispatchQueue.main.async {
                         passcodeThemeManager.progress = Double(index) / total
-                        passcodeThemeManager.message = "applying \(keyId)"
+                        passcodeThemeManager.message = String(format: NSLocalizedString("applying %@", comment: ""), keyId)
                     }
 
                     if matched.isEmpty {
@@ -498,10 +498,10 @@ struct PasscodeView: View {
 
                 if failCount == 0 {
                     passcodeThemeManager.message = "Done"
-                    statusMessage = "applied \(successCount) file(s)"
+                    statusMessage = String(format: NSLocalizedString("applied %lld file(s)", comment: ""), successCount)
                 } else {
                     passcodeThemeManager.message = "Completed with errors"
-                    statusMessage = "applied \(successCount), failed \(failCount)\n\n\(errors.joined(separator: "\n"))"
+                    statusMessage = String(format: NSLocalizedString("applied %lld, failed %lld\n\n%@", comment: ""), successCount, failCount, errors.joined(separator: "\n"))
                 }
             }
         }
@@ -556,7 +556,7 @@ struct PasscodeView: View {
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: \(error.localizedDescription)"
+                    statusMessage = String(format: NSLocalizedString("Error: %@", comment: ""), error.localizedDescription)
                 }
             }
         }

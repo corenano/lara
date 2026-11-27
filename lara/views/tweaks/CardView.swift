@@ -90,7 +90,7 @@ struct CardView: View {
                 Picker("Replace", selection: $selected) {
                     Text("Select... ").tag(replaceoption?.none)
                     ForEach(replaceoption.allCases) { option in
-                        Text(option.rawValue).tag(Optional(option))
+                        Text(LocalizedStringKey(option.rawValue)).tag(Optional(option))
                     }
                 }
                 .pickerStyle(MenuPickerStyle())

@@ -28,9 +28,9 @@ public struct LinkCreditCell<Icon: View>: View {
             HStack(spacing: spacing.creditCell) {
                 image
                 VStack(alignment: .leading) {
-                    Text(name)
+                    Text(LocalizedStringKey(name))
                         .fontWeight(.semibold)
-                    Text(description)
+                    Text(LocalizedStringKey(description))
                         .multilineTextAlignment(.leading)
                         .font(.subheadline)
                 }

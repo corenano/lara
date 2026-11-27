@@ -533,7 +533,7 @@ struct RemoteView: View {
                 self.mgr.logmsg("(rc) \(result)")
                 onComplete?(result)
                 if self.isRemoteCallFailure(result) {
-                    Alertinator.shared.alert(title: "\(name) Failed", body: result)
+                    Alertinator.shared.alert(title: String(format: NSLocalizedString("%@ Failed", comment: ""), name), body: result)
                 }
                 self.running = false
             }

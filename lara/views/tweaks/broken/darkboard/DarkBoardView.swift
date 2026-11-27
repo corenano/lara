@@ -225,7 +225,7 @@ struct DarkBoardView: View {
             Color.black.opacity(0.15).ignoresSafeArea()
             VStack(spacing: 12) {
                 ProgressView(value: progress, total: 1.0)
-                Text(title).font(.headline)
+                Text(LocalizedStringKey(title)).font(.headline)
                 Text(message)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -284,7 +284,7 @@ private struct ThemeCardView: View {
             }
 
             Button(action: onToggle) {
-                Text(selectionIndex == nil ? "Select" : "Selected: \(selectionIndex! + 1)")
+                Text(selectionIndex == nil ? LocalizedStringKey("Select") : LocalizedStringKey("Selected: \(selectionIndex! + 1)"))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(selectionIndex == nil ? Color.secondary.opacity(0.2) : Color.accentColor)

@@ -42,7 +42,7 @@ public struct PlatterToggle: View {
                         Image(systemName: icon)
                             .frame(width: 20, alignment: .center)
                     }
-                    Text(text)
+                    Text(LocalizedStringKey(text))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     HStack(spacing: 12) {
                         if infoType == .info || infoType == .warning {

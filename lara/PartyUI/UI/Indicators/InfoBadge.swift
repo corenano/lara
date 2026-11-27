@@ -22,7 +22,7 @@ public struct InfoBadge: View {
         HStack {
             Image(systemName: icon)
                 .frame(width: 24)
-            Text(text)
+            Text(LocalizedStringKey(text))
         }
         .foregroundStyle(color)
         .padding(10)

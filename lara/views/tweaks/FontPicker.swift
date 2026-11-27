@@ -91,7 +91,7 @@ struct FontPicker: View {
                 Section {
                     Picker("Target Style", selection: $selectedTarget) {
                         ForEach(styletarget.allCases, id: \.self) { target in
-                            Text(target.rawValue).tag(target)
+                            Text(LocalizedStringKey(target.rawValue)).tag(target)
                         }
                     }
                     .pickerStyle(.segmented)

@@ -21,7 +21,7 @@ public struct NavigationLabel: View {
             if !icon.isEmpty {
                 Image(systemName: icon)
             }
-            Text(text)
+            Text(LocalizedStringKey(text))
             Spacer()
             Image(systemName: "chevron.right")
                 .fontWeight(.semibold)

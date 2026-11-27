@@ -223,7 +223,7 @@ struct ToolsView: View {
 
                     Picker(" ", selection: $issueclass) {
                         ForEach(tokenclass.allCases) { tokenClass in
-                            Text(tokenClass.label).tag(tokenClass)
+                            Text(LocalizedStringKey(tokenClass.label)).tag(tokenClass)
                         }
                     }
                     .pickerStyle(.menu)

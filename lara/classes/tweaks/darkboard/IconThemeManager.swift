@@ -124,12 +124,12 @@ struct LaraThemedApp: Identifiable, Hashable {
             if cachedIcon == nil {
                 let imgData = try Data(contentsOf: icon.rawThemeIconURL)
                 guard let themeIcon = UIImage(data: imgData) else {
-                    throw NSError(domain: "IconThemer", code: 3, userInfo: [NSLocalizedDescriptionKey: "Could not read themed icon image at \(icon.rawThemeIconURL.path)"])
+                    throw NSError(domain: "IconThemer", code: 3, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("Could not read themed icon image at %@", comment: ""), icon.rawThemeIconURL.path)])
                 }
 
                 let origImageData = try Data(contentsOf: iconURL)
                 guard let origImage = UIImage(data: origImageData) else {
-                    throw NSError(domain: "IconThemer", code: 4, userInfo: [NSLocalizedDescriptionKey: "Could not read original icon image at \(iconURL.path)"])
+                    throw NSError(domain: "IconThemer", code: 4, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("Could not read original icon image at %@", comment: ""), iconURL.path)])
                 }
 
                 var processedImage: Data?
@@ -149,7 +149,7 @@ struct LaraThemedApp: Identifiable, Hashable {
                 }
 
                 guard let processedImage else {
-                    throw NSError(domain: "IconThemer", code: 5, userInfo: [NSLocalizedDescriptionKey: "\(bundleIdentifier): Could not fit icon \(iconName) inside original size budget"])
+                    throw NSError(domain: "IconThemer", code: 5, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("%@: Could not fit icon %@ inside original size budget", comment: ""), bundleIdentifier, iconName)])
                 }
 
                 try? FileManager.default.createDirectory(at: cachedIconURL.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: nil)
@@ -161,7 +161,7 @@ struct LaraThemedApp: Identifiable, Hashable {
             
             let chown1 = SantanderChown.chown( path: iconURL.path, uid: 501, gid: 501)
             if(!chown1) {
-                throw NSError(domain: "IconThemer", code: 6, userInfo: [NSLocalizedDescriptionKey: "\(bundleIdentifier): 1st chown failed"])
+                throw NSError(domain: "IconThemer", code: 6, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("%@: 1st chown failed", comment: ""), bundleIdentifier)])
             }
             
             let overwrite = laramgr.shared.lara_overwritefile(target: iconURL.path, data: cachedIcon)
@@ -171,7 +171,7 @@ struct LaraThemedApp: Identifiable, Hashable {
             
             let chown2 = SantanderChown.chown( path: iconURL.path, uid: 33, gid: 33)
             if(!chown2) {
-                throw NSError(domain: "IconThemer", code: 6, userInfo: [NSLocalizedDescriptionKey: "\(bundleIdentifier): 2nd chown failed"])
+                throw NSError(domain: "IconThemer", code: 6, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("%@: 2nd chown failed", comment: ""), bundleIdentifier)])
             }
         }
     }
@@ -433,7 +433,7 @@ final class IconThemeManager: ObservableObject {
                 refreshThemes()
                 return
             } else {
-                throw NSError(domain: "IconThemer", code: 8, userInfo: [NSLocalizedDescriptionKey: "Unsupported theme import type: \(workingURL.lastPathComponent)"])
+                throw NSError(domain: "IconThemer", code: 8, userInfo: [NSLocalizedDescriptionKey: String(format: NSLocalizedString("Unsupported theme import type: %@", comment: ""), workingURL.lastPathComponent)])
             }
         }
 
@@ -651,7 +651,7 @@ final class IconThemeManager: ObservableObject {
 
         throw NSError(domain: "IconThemer", code: 10, userInfo: [
                 NSLocalizedDescriptionKey:
-                    "Could not find icons in \(url.lastPathComponent). Expected PNGs named <bundle-id>.png."
+                    String(format: NSLocalizedString("Could not find icons in %@. Expected PNGs named <bundle-id>.png.", comment: ""), url.lastPathComponent)
             ]
         )
     }

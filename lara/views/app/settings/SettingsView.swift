@@ -61,7 +61,7 @@ struct SettingsView: View {
                 Section(header: HeaderLabel(text: "Exploit", icon: "ant")) {
                     Picker("", selection: $selectedMethod) {
                         ForEach(method.allCases, id: \.self) { method in
-                            Text(method.rawValue).tag(method)
+                            Text(LocalizedStringKey(method.rawValue)).tag(method)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -186,7 +186,7 @@ struct SettingsView: View {
                     Toggle("Disable Log Dividers", isOn: $loggerNoBS)
                     Picker("Logs Display", selection: $selectedlogdisplaymode) {
                         ForEach(logsdisplaymode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                         }
                     }
                     .pickerStyle(.menu)
@@ -195,7 +195,7 @@ struct SettingsView: View {
                 Section(header: HeaderLabel(text: "File Manager", icon: "folder"), footer: Text("Display Mode lets you change the way app folders get displayed in the file manager.")) {
                     Picker("Display Mode", selection: $selectedFMAppsDisplayMode) {
                         ForEach(fmAppsDisplayMode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                         }
                     }
                     .pickerStyle(.menu)

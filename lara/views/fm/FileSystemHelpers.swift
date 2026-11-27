@@ -145,7 +145,7 @@ enum santanderfs {
             if err.domain == NSCocoaErrorDomain && err.code == NSFileReadNoPermissionError {
                 return santanderlisting(items: [], empty: "Cannot list directory (missing permissions).")
             }
-            return santanderlisting(items: [], empty: "Unable to list directory: \(err.localizedDescription)")
+            return santanderlisting(items: [], empty: String(format: NSLocalizedString("Unable to list directory: %@", comment: ""), err.localizedDescription))
         }
     }
 
@@ -498,7 +498,7 @@ enum santanderfs {
                 lines.append("Group: \(group)")
             }
             if let perms = attrs[.posixPermissions] as? NSNumber {
-                lines.append(String(format: "POSIX perms: %04o", perms.intValue))
+                lines.append(String(format: NSLocalizedString("POSIX perms: %04o", comment: ""), perms.intValue))
             }
         }
 

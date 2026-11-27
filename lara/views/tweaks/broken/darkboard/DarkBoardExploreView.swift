@@ -54,14 +54,14 @@ struct DarkBoardExploreView: View {
                         filter = candidate
                     } label: {
                         if filter == candidate {
-                            Label(candidate.rawValue, systemImage: "checkmark")
+                            Label(LocalizedStringKey(candidate.rawValue), systemImage: "checkmark")
                         } else {
-                            Text(candidate.rawValue)
+                            Text(LocalizedStringKey(candidate.rawValue))
                         }
                     }
                 }
             } label: {
-                Label(filter.rawValue, systemImage: "line.3.horizontal.decrease.circle")
+                Label(LocalizedStringKey(filter.rawValue), systemImage: "line.3.horizontal.decrease.circle")
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .background(.thinMaterial)
@@ -119,7 +119,7 @@ struct DarkBoardExploreView: View {
                         Task {
                             do {
                                 try await gallery.downloadAndImport(theme)
-                                alert = DarkBoardExploreAlert(message: "Imported \(theme.name).")
+                                alert = DarkBoardExploreAlert(message: String(format: NSLocalizedString("Imported %@.", comment: ""), theme.name))
                             } catch {
                                 alert = DarkBoardExploreAlert(message: error.localizedDescription)
                             }

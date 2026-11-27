@@ -96,7 +96,7 @@ struct SpringBoardView: View {
                         Section(header: HeaderLabel(text: option.title, icon: option.imageName)) {
                             Picker("Option", selection: $option.selectedOption) {
                                 ForEach(0..<option.options.count) { ind in
-                                    Text(option.options[ind]).tag(option.options[ind])
+                                    Text(LocalizedStringKey(option.options[ind])).tag(option.options[ind])
                                 }
                             }
                             .labelsHidden()
